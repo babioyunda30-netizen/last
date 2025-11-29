@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Yaradıcı Platforma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Heydər Əliyev Quote -->
+    <div class="heydar-aliyev-quote">
+        <div class="heydar-image">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Heidar_Aliyev.jpg/220px-Heidar_Aliyev.jpg" alt="Heydər Əliyev" onerror="this.style.display='none'">
+        </div>
+        <div class="quote-text">
+            <p>"Mədəniyyəti inkişaf etdirmək, milləti inkişaf etdirmək deməkdir"</p>
+            <span class="quote-author">- Heydər Əliyev</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="image/logo-removebg-preview.png" width="125px">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Ana Səhifə</a></li>
+                <li><a href="marketplace.html" class="active">Marketplace</a></li>
+                <li><a href="exhibition.html">Sərgilər</a></li>
+                <li><a href="profile.html" onclick="handleProfileClick(event)">Profil</a></li>
+                <li><a href="#" onclick="openCart(event)" class="cart-link">🛒 Səbət (<span id="cartCount">0</span>)</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="marketplace-header">
+        <div class="container">
+            <h1>Marketplace</h1>
+            <p>Sənət əsərlərini kəşf edin və satın alın</p>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Axtarış...">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">Bütün Kateqoriyalar</option>
+                    <option value="rəssamlıq">Rəssamlıq</option>
+                    <option value="musiqi">Musiqi</option>
+                    <option value="fotoqrafiya">Fotoqrafiya</option>
+                    <option value="heykəltəraşlıq">Heykəltəraşlıq</option>
+                    <option value="dizayn">Dizayn</option>
+                    <option value="digər">Digər</option>
+                </select>
+                <select id="priceFilter">
+                    <option value="">Bütün Qiymətlər</option>
+                    <option value="0-50">0-50 AZN</option>
+                    <option value="50-100">50-100 AZN</option>
+                    <option value="100-200">100-200 AZN</option>
+                    <option value="200+">200+ AZN</option>
+                </select>
+                <select id="cityFilter">
+                    <option value="">Bütün Şəhərlər</option>
+                    <option value="Bakı">Bakı</option>
+                    <option value="Gəncə">Gəncə</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                    <option value="Mingəçevir">Mingəçevir</option>
+                    <option value="Digər">Digər</option>
+                </select>
+                <button class="btn btn-primary" onclick="addProduct()">+ Məhsul Əlavə Et</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Modal -->
+    <div id="productDetailsModal" class="modal">
+        <div class="modal-content product-details-modal">
+            <span class="close" onclick="closeModal('productDetailsModal')">&times;</span>
+            <div id="productDetailsContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('productModal')">&times;</span>
+            <h2>Yeni Məhsul Əlavə Et</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Məhsul Adı</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Təsvir</label>
+                    <textarea id="productDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Kateqoriya</label>
+                    <select id="productCategory" required>
+                        <option value="rəssamlıq">Rəssamlıq</option>
+                        <option value="musiqi">Musiqi</option>
+                        <option value="fotoqrafiya">Fotoqrafiya</option>
+                        <option value="heykəltəraşlıq">Heykəltəraşlıq</option>
+                        <option value="dizayn">Dizayn</option>
+                        <option value="digər">Digər</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Qiymət (AZN)</label>
+                    <input type="number" id="productPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Şəkil Yüklə</label>
+                    <input type="file" id="productImage" accept="image/*" required>
+                    <small>JPG, PNG və ya GIF formatında şəkil yükləyin</small>
+                    <div class="image-preview" id="imagePreview" style="display: none; margin-top: 10px;">
+                        <img id="previewImg" src="" alt="Önizləmə" style="max-width: 200px; border-radius: 8px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Şəhər</label>
+                    <input type="text" id="productCity" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Əlavə Et</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2>Səbət</h2>
+            <div id="cartItems"></div>
+            <div id="cartSummary" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <strong>Məbləğ:</strong>
+                    <span id="cartSubtotal">0 AZN</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #666;">
+                    <span>Vergi (5%):</span>
+                    <span id="cartTax">0 AZN</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 1.2em; font-weight: bold; padding-top: 10px; border-top: 1px solid #ddd;">
+                    <span>Ümumi:</span>
+                    <span id="cartTotal">0 AZN</span>
+                </div>
+                <button class="btn btn-primary" onclick="openCheckout()" style="width: 100%; margin-top: 20px;">Ödəniş Et</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('checkoutModal')">&times;</span>
+            <h2>Ödəniş</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Kart Nömrəsi</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+                <div class="form-group">
+                    <label>Kart Sahibinin Adı</label>
+                    <input type="text" id="cardName" placeholder="Ad Soyad" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Son İstifadə Tarixi</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCVV" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Məbləğ:</span>
+                        <span id="checkoutSubtotal">0 AZN</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Vergi (5%):</span>
+                        <span id="checkoutTax">0 AZN</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                        <span>Ümumi:</span>
+                        <span id="checkoutTotal">0 AZN</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Ödənişi Təsdiqlə</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Yaradıcı Platforma</h3>
+                    <p>Azərbaycanın yaradıcı icması üçün platforma</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html">Ana Səhifə</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                        <li><a href="exhibition.html">Sərgilər</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <p>Email: info@yaradiciplatforma.az</p>
+                    <p>Telefon: +994 XX XXX XX XX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yaradıcı Platforma. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accessibility Widget -->
+    <div id="accessibilityWidget" class="accessibility-widget">
+        <div class="accessibility-label">Girişimçilik</div>
+        <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Girişimçilik parametrləri" title="Girişimçilik parametrləri">
+            ♿
+        </button>
+        <div id="accessibilityPanel" class="accessibility-panel hidden">
+            <h3>Girişimçilik Parametrləri</h3>
+            <div class="accessibility-option">
+                <label>Mətn ölçüsü:</label>
+                <div class="accessibility-controls">
+                    <button onclick="adjustTextSize(-2)" aria-label="Mətn ölçüsünü azalt">A-</button>
+                    <button onclick="adjustTextSize(0)" aria-label="Mətn ölçüsünü sıfırla">A</button>
+                    <button onclick="adjustTextSize(2)" aria-label="Mətn ölçüsünü artır">A+</button>
+                </div>
+            </div>
+            <div class="accessibility-option">
+                <label>Kontrast:</label>
+                <button onclick="toggleHighContrast()" id="contrastBtn" aria-label="Yüksək kontrast rejimi">Yüksək Kontrast</button>
+            </div>
+            <div class="accessibility-option">
+                <label>Fokus göstəriciləri:</label>
+                <button onclick="toggleFocusIndicators()" id="focusBtn" aria-label="Fokus göstəriciləri">Güclü Fokus</button>
+            </div>
+            <div class="accessibility-option">
+                <label>Ekran oxuyucusu:</label>
+                <button onclick="announcePage()" aria-label="Səhifə məlumatını səsləndir">Səhifəni Oxut</button>
+            </div>
+            <button onclick="resetAccessibility()" class="reset-btn" aria-label="Parametrləri sıfırla">Sıfırla</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

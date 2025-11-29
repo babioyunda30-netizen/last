@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Yaradıcı Platforma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Heydər Əliyev Quote -->
+    <div class="heydar-aliyev-quote">
+        <div class="heydar-image">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Heidar_Aliyev.jpg/220px-Heidar_Aliyev.jpg" alt="Heydər Əliyev" onerror="this.style.display='none'">
+        </div>
+        <div class="quote-text">
+            <p>"Mədəniyyəti inkişaf etdirmək, milləti inkişaf etdirmək deməkdir"</p>
+            <span class="quote-author">- Heydər Əliyev</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="image/logo-removebg-preview.png" width="125px">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" onclick="return true;">Ana Səhifə</a></li>
+                <li><a href="marketplace.html" onclick="return true;">Marketplace</a></li>
+                <li><a href="exhibition.html" onclick="return true;">Sərgilər</a></li>
+                <li><a href="profile.html" onclick="handleProfileClick(event)">Profil</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="admin-header">
+        <div class="container">
+            <h1>Admin Paneli</h1>
+            <p>Platformanı idarə edin</p>
+            <div id="adminAccessDenied" style="display: none; background: #ff5722; color: white; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;">
+                <p><strong>Giriş qadağandır!</strong> Bu səhifəyə yalnız admin giriş edə bilər.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-tabs">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showAdminTab('users')">İstifadəçilər</button>
+                <button class="tab-btn" onclick="showAdminTab('products')">Məhsullar</button>
+                <button class="tab-btn" onclick="showAdminTab('exhibitions')">Sərgilər</button>
+                <button class="tab-btn" onclick="showAdminTab('stats')">Statistika</button>
+                <button class="tab-btn" onclick="showAdminTab('analytics')">Məhsul Analitikası</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content" id="usersTab">
+        <div class="container">
+            <div class="admin-section-header">
+                <h2>İstifadəçilər</h2>
+                <input type="text" id="userSearch" placeholder="İstifadəçi axtar..." onkeyup="searchUsers()">
+            </div>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad</th>
+                            <th>Email</th>
+                            <th>Şəhər</th>
+                            <th>Status</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content hidden" id="productsTab">
+        <div class="container">
+            <div class="admin-section-header">
+                <h2>Məhsullar</h2>
+                <input type="text" id="productSearch" placeholder="Məhsul axtar..." onkeyup="searchProducts()">
+            </div>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad</th>
+                            <th>Kateqoriya</th>
+                            <th>Qiymət</th>
+                            <th>Satıcı</th>
+                            <th>Status</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content hidden" id="exhibitionsTab">
+        <div class="container">
+            <div class="admin-section-header">
+                <h2>Sərgilər</h2>
+                <input type="text" id="exhibitionSearch" placeholder="Sərgi axtar..." onkeyup="searchExhibitions()">
+            </div>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad</th>
+                            <th>Növ</th>
+                            <th>Tarix</th>
+                            <th>Yaradıcı</th>
+                            <th>Status</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exhibitionsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content hidden" id="statsTab">
+        <div class="container">
+            <h2>Statistika</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Ümumi İstifadəçilər</h3>
+                    <p class="stat-number" id="totalUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Ümumi Məhsullar</h3>
+                    <p class="stat-number" id="totalProducts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Aktiv Sərgilər</h3>
+                    <p class="stat-number" id="totalExhibitions">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Ümumi Satışlar</h3>
+                    <p class="stat-number" id="totalSales">0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content hidden" id="analyticsTab">
+        <div class="container">
+            <div class="admin-section-header">
+                <h2>Məhsul Analitikası</h2>
+                <input type="text" id="analyticsSearch" placeholder="Məhsul axtar..." onkeyup="searchAnalytics()">
+            </div>
+            <div class="analytics-grid" id="analyticsGrid">
+                <!-- Product cards with detailed info will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Yaradıcı Platforma</h3>
+                    <p>Azərbaycanın yaradıcı icması üçün platforma</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Keçidlər</h4>
+                    <ul>
+                        <li><a href="index.html" onclick="return true;">Ana Səhifə</a></li>
+                        <li><a href="marketplace.html" onclick="return true;">Marketplace</a></li>
+                        <li><a href="exhibition.html" onclick="return true;">Sərgilər</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <p>Email: info@yaradiciplatforma.az</p>
+                    <p>Telefon: +994 XX XXX XX XX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yaradıcı Platforma. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accessibility Widget -->
+    <div id="accessibilityWidget" class="accessibility-widget">
+        <div class="accessibility-label">Girişimçilik</div>
+        <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Girişimçilik parametrləri" title="Girişimçilik parametrləri">
+            ♿
+        </button>
+        <div id="accessibilityPanel" class="accessibility-panel hidden">
+            <h3>Girişimçilik Parametrləri</h3>
+            <div class="accessibility-option">
+                <label>Mətn ölçüsü:</label>
+                <div class="accessibility-controls">
+                    <button onclick="adjustTextSize(-2)" aria-label="Mətn ölçüsünü azalt">A-</button>
+                    <button onclick="adjustTextSize(0)" aria-label="Mətn ölçüsünü sıfırla">A</button>
+                    <button onclick="adjustTextSize(2)" aria-label="Mətn ölçüsünü artır">A+</button>
+                </div>
+            </div>
+            <div class="accessibility-option">
+                <label>Kontrast:</label>
+                <button onclick="toggleHighContrast()" id="contrastBtn" aria-label="Yüksək kontrast rejimi">Yüksək Kontrast</button>
+            </div>
+            <div class="accessibility-option">
+                <label>Fokus göstəriciləri:</label>
+                <button onclick="toggleFocusIndicators()" id="focusBtn" aria-label="Fokus göstəriciləri">Güclü Fokus</button>
+            </div>
+            <div class="accessibility-option">
+                <label>Ekran oxuyucusu:</label>
+                <button onclick="announcePage()" aria-label="Səhifə məlumatını səsləndir">Səhifəni Oxut</button>
+            </div>
+            <button onclick="resetAccessibility()" class="reset-btn" aria-label="Parametrləri sıfırla">Sıfırla</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
